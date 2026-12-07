@@ -4,6 +4,7 @@
   <!-- Include finger macros -->
   <xacro:include filename="$(find robotiq_hande_description)/urdf/finger_aluminum.xacro" />
   <xacro:include filename="$(find robotiq_hande_description)/urdf/finger_v1.xacro" />
+  <xacro:include filename="$(find robotiq_hande_description)/urdf/finger_tecan.xacro" />
 
   <xacro:macro name="robotiq_hande_gripper" params="parent *origin sim_gazebo:=false finger_type:=aluminum load_camera:=true">
   
@@ -119,6 +120,9 @@
     </xacro:if>
     <xacro:if value="${finger_type in ['v1', 'finger_v1', 'top_bottom_v1']}">
       <xacro:finger_v1 parent_left="left_fingerbase" parent_right="right_fingerbase" tcp_parent="gripper_body" />
+    </xacro:if>
+    <xacro:if value="${finger_type in ['tecan', 'finger_tecan']}">
+      <xacro:finger_tecan parent_left="left_fingerbase" parent_right="right_fingerbase" tcp_parent="gripper_body" />
     </xacro:if>
 
     <!-- Camera Mount and Sensor (conditionally loaded) -->
